@@ -1,0 +1,7 @@
+require("plugins")
+require("remap")
+require("theme")
+require("set")
+require("treesitter")
+require("lsp.clangd")
+require("lsp.format")

@@ -1,0 +1,3 @@
+-- Lualine setup lives in lua/plugins.lua (see the lualine spec).
+-- This file used to require lualine at startup, before lazy.nvim had loaded
+-- the plugin, which made Neovim throw an error on every launch.
