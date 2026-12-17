@@ -3,7 +3,7 @@ local capabilities = require("cmp_nvim_lsp").default_capabilities()
 require("mason").setup()
 require("mason-lspconfig").setup({
 	-- clangd is already installed system-wide; Mason handles the other two.
-	ensure_installed = { "gopls", "lua_ls" },
+	ensure_installed = { "gopls", "lua_ls", },
 	automatic_enable = false,
 })
 
@@ -89,8 +89,14 @@ vim.lsp.config("lua_ls", {
 		},
 	},
 })
+vim.lsp.config("dartls", {
+	cmd = { 'dart', 'language-server', '--protocol=lsp' },
+	capabilities = capabilities,
+	filetypes = { 'dart' },
+	root_markers = { 'pubspec.yaml' },
+})
 
-vim.lsp.enable({ "clangd", "gopls", "lua_ls" })
+vim.lsp.enable({ "clangd", "gopls", "lua_ls", "dartls" })
 
 local cmp = require("cmp")
 cmp.setup({
