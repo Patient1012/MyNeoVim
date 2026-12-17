@@ -2,4 +2,4 @@
 
 My neovim configuration.
 
-![Ly screenshot] (.github/nvim.png)
+![Ly screenshot](.github/nvim.png)
