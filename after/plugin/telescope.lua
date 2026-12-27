@@ -7,6 +7,7 @@ local function grep_picker(picker, opts)
 end
 
 local actions = require("telescope.actions")
+
 require("telescope").setup({
 	defaults = {
 		mappings = {
@@ -16,7 +17,17 @@ require("telescope").setup({
 			},
 		},
 	},
+	extensions = {
+		file_browser = {
+			hijack_netrw = false,
+			grouped = true,
+			hidden = true,
+			respect_gitignore = false,
+		},
+	},
 })
+
+require("telescope").load_extension("file_browser")
 
 vim.keymap.set("n", "<leader>ff", function()
 	require("telescope.builtin").find_files()
