@@ -5,7 +5,7 @@ local function telescope(builtin, opts)
 	end
 end
 
-local dashboard = {
+return {
 	enabled = true,
 	width = 60,
 	preset = {
@@ -58,18 +58,4 @@ local dashboard = {
 		{ section = "keys",   gap = 1, padding = 1 },
 		{ section = "startup" },
 	},
-}
-
-return {
-	"folke/snacks.nvim",
-	opts = {
-		dashboard = dashboard,
-	},
-	config = function(_, opts)
-		require("snacks").setup(opts)
-		-- Reopen the startup dashboard after Neovim has finished starting.
-		vim.keymap.set("n", "<leader>db", function()
-			require("snacks").dashboard()
-		end, { desc = "Open dashboard" })
-	end,
 }
