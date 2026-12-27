@@ -1,5 +1,7 @@
+-- Neovim 0.13 ships native vim/vimdoc parsers and queries; don't override them
+-- with nvim-treesitter's incompatible grammar.
 local parsers = {
-	"lua", "vim", "vimdoc", "javascript", "python", "rust",
+	"lua", "javascript", "python", "rust",
 	"go", "c", "cpp", "html", "dart", "css", "json", "yaml", "markdown", "bash",
 }
 

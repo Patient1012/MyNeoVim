@@ -52,7 +52,8 @@ _99.setup({
 -- take extra note that visual selection only works in v mode.
 -- technically whatever your last visual selection is will be used, so this is
 -- set to visual mode so you don't screw up and use an old visual selection.
-vim.keymap.set("v", "<leader>9v", function()
+
+vim.keymap.set("v", "<leader>ai", function()
 	_99.visual()
 end)
 

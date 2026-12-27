@@ -3,7 +3,7 @@ local capabilities = require("cmp_nvim_lsp").default_capabilities()
 require("mason").setup()
 require("mason-lspconfig").setup({
 	-- clangd is already installed system-wide; Mason handles the other two.
-	ensure_installed = { "gopls", "lua_ls", "clangd", "html-lsp",},
+	ensure_installed = { "gopls", "lua_ls", "clangd",},
 	automatic_enable = false,
 })
 

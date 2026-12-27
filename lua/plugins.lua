@@ -1,86 +1,53 @@
-local lazypath = vim.fn.stdpath("data") .. "/lazy/lazy.nvim"
-if not (vim.uv or vim.loop).fs_stat(lazypath) then
-	local lazyrepo = "https://github.com/folke/lazy.nvim.git"
-	local out = vim.fn.system({ "git", "clone", "--filter=blob:none", "--branch=stable", lazyrepo, lazypath })
-	if vim.v.shell_error ~= 0 then
-		vim.api.nvim_echo({
-			{ "Failed to clone lazy.nvim:\n", "ErrorMsg" },
-			{ out,                            "WarningMsg" },
-			{ "\nPress any key to exit..." },
-		}, true, {})
-		vim.fn.getchar()
-		os.exit(1)
-	end
-end
-vim.opt.rtp:prepend(lazypath)
+vim.loader.enable()
 
--- Set these before loading lazy.nvim so that mappings are correct.
 vim.g.mapleader = " "
-vim.g.maplocalleader = "\\"
+vim.g.maplocalleader = " "
 
-require("lazy").setup({
-	{
-		"NStefan002/screenkey.nvim",
-		lazy = false,
-		version = "*",
-		-- or branch = "main", to use the latest commit
+-- Bootstrap pack.nvim using Neovim's native vim.pack (0.12+).
+vim.pack.add({ { src = "https://github.com/igmrrf/pack.nvim", branch = "main" } })
+vim.cmd.packadd("pack.nvim")
+
+require("pack").setup({
+	performance = {
+		vim_loader = true,
 	},
-	{
-		"nvim-telescope/telescope.nvim",
-		-- 0.1.8 calls nvim-treesitter APIs removed in nvim-treesitter 2.x; master
-		-- uses Neovim's native treesitter API instead.
-		branch = "master",
-		dependencies = { "nvim-lua/plenary.nvim" },
-	},
-	{
-		"ThePrimeagen/99",
-		dependencies = { "nvim-lua/plenary.nvim" },
-	},
-	{
-		"m4xshen/autoclose.nvim",
-		opts = {},
-	},
-	{
-		"neovim/nvim-lspconfig",
-		lazy = false,
-		dependencies = {
-			"williamboman/mason.nvim",
-			"williamboman/mason-lspconfig.nvim",
-			"hrsh7th/nvim-cmp",
-			"hrsh7th/cmp-nvim-lsp",
-			"hrsh7th/cmp-buffer",
-			"hrsh7th/cmp-path",
+	ui = {
+		border = "rounded",
+		auto_open = true,
+		silent = nil,
+		filter = "default",
+		icons = {
+			loaded = "●",
+			not_loaded = "○",
+			error = "✖",
+			sync = "↺",
+			queued = "◌",
 		},
 	},
-	{
-		"folke/snacks.nvim",
+	plugins = {
+		{ "igmrrf/pack.nvim",                          branch = "main" },
+		-- dependencies
+		{ "nvim-lua/plenary.nvim" },
+		{ "nvim-tree/nvim-web-devicons" },
+		-- lsp & completion
+		{ "neovim/nvim-lspconfig" },
+		{ "williamboman/mason.nvim" },
+		{ "williamboman/mason-lspconfig.nvim" },
+		{ "hrsh7th/nvim-cmp" },
+		{ "hrsh7th/cmp-nvim-lsp" },
+		{ "hrsh7th/cmp-buffer" },
+		{ "hrsh7th/cmp-path" },
+		{ "nvim-treesitter/nvim-treesitter",           build = ":TSUpdate" },
+		-- editing & ui
+		{ "windwp/nvim-autopairs" },
+		{ "MeanderingProgrammer/render-markdown.nvim" },
+		{ "ellisonleao/gruvbox.nvim",                  priority = 1000 },
+		{ "NStefan002/screenkey.nvim",                 version = "*" },
+		{ "nvim-lualine/lualine.nvim" },
+		{ "nvim-telescope/telescope.nvim",             branch = "master" },
+		{ "nvim-telescope/telescope-file-browser.nvim" },
+		{ "ThePrimeagen/99" },
+		{ "folke/snacks.nvim" },
+		{ "ThePrimeagen/harpoon",                      branch = "harpoon2" },
 	},
-	{
-		"MeanderingProgrammer/markdown.nvim",
-		main = "render-markdown",
-		opts = {
-			anti_conceal = {
-				enabled = true,
-				ignore = {},
-			},
-		},
-	},
-	{ "ellisonleao/gruvbox.nvim", priority = 1000 },
-	{
-		"nvim-treesitter/nvim-treesitter",
-		lazy = false,
-		build = ":TSUpdate",
-	},
-	{
-		"nvim-lualine/lualine.nvim",
-		lazy = false,
-		dependencies = { "nvim-tree/nvim-web-devicons" },
-	},
-	{
-		"theprimeagen/harpoon",
-		branch = "harpoon2",
-		dependencies = { "nvim-lua/plenary.nvim" },
-	},
-}, {
-	checker = { enabled = true },
 })

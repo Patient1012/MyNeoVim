@@ -1,0 +1,7 @@
+/home/noah/.config/nvim/lua/remap.lua:1:1,1,Define vim leader key
+/home/noah/.config/nvim/lua/remap.lua:2:1,1,Set vim keymap to open file explorer
+/home/noah/.config/nvim/lua/set.lua:1:1,1,Enable vim line numbers
+/home/noah/.config/nvim/lua/theme.lua:25:1,1,Load gruvbox colorscheme via vim.cmd
+/home/noah/.config/nvim/lua/lsp.lua:10:1,1,Configure vim diagnostic virtual text and signs
+/home/noah/.config/nvim/lua/lsp.lua:46:1,11,Configure clangd LSP server via vim.lsp.config
+/home/noah/.config/nvim/lua/plugins.lua:1:1,1,Enable vim built-in package loader

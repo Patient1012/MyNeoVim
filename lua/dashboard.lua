@@ -49,13 +49,24 @@ return {
 				end,
 			},
 			{ icon = "\u{f0ad} ", key = "m", desc = "Mason", action = ":Mason" },
-			{ icon = "󰒲 ", key = "L", desc = "Lazy", action = ":Lazy" },
+			{ icon = "󰒲 ", key = "L", desc = "Pack", action = ":Pack" },
 			{ icon = "\u{f08b} ", key = "q", desc = "Quit", action = ":qa" },
 		},
 	},
 	sections = {
 		{ section = "header" },
 		{ section = "keys",   gap = 1, padding = 1 },
-		{ section = "startup" },
+		{
+			function()
+				return {
+					align = "center",
+					padding = 1,
+					text = {
+						{ "󰒲 ", hl = "special" },
+						{ require("pack").stats(), hl = "footer" },
+					},
+				}
+			end,
+		},
 	},
 }

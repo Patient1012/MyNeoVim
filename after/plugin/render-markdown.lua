@@ -1,0 +1,6 @@
+require("render-markdown").setup({
+	anti_conceal = {
+		enabled = true,
+		ignore = {},
+	},
+})
