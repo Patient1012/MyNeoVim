@@ -45,9 +45,10 @@ require("pack").setup({
 		{ "NStefan002/screenkey.nvim",                 version = "*" },
 		{ "nvim-lualine/lualine.nvim" },
 		{ "nvim-telescope/telescope.nvim",             branch = "master" },
+		{ "mbbill/undotree" },
 		{ "nvim-telescope/telescope-file-browser.nvim" },
 		{ "ThePrimeagen/99" },
+		-- { "ThePrimeagen/harpoon", branch = "harpoon2" },
 		{ "folke/snacks.nvim" },
-		{ "ThePrimeagen/harpoon",                      branch = "harpoon2" },
 	},
 })
